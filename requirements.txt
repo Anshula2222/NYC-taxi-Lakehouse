@@ -1,0 +1,7 @@
+pyspark==3.5.3
+delta-spark==3.2.1
+boto3==1.35.90
+requests==2.32.3
+pytest==8.3.4
+ruff==0.8.4
+dbt-duckdb==1.9.1

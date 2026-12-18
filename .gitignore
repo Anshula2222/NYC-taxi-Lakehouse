@@ -1,0 +1,11 @@
+.env
+data/
+__pycache__/
+.venv/
+*.pyc
+.terraform/
+*.tfstate*
+dbt/target/
+dbt/logs/
+airflow/logs/
+.DS_Store
