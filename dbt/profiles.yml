@@ -4,10 +4,10 @@ taxi_lakehouse:
     local:
       type: duckdb
       path: "{{ env_var('DBT_DUCKDB_PATH', '../data/warehouse.duckdb') }}"
-      threads: 4
+      threads: "{{ env_var('DBT_THREADS', '4') | int }}"
       extensions: [httpfs, delta]
       settings:
-        memory_limit: 6GB
+        memory_limit: "{{ env_var('DBT_DUCKDB_MEMORY', '6GB') }}"
         temp_directory: ../data/duckdb_tmp
       secrets:
         - type: s3

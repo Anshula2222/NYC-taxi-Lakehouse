@@ -1,6 +1,7 @@
 # Versions pinned. Spark 3.5.x pairs with Delta Lake 3.2.x (delta-spark 3.2.1).
 x-airflow-common: &airflow-common
-  image: apache/airflow:2.10.4-python3.11
+  build: ./airflow
+  image: taxi-airflow:2.10.4
   env_file: .env
   environment:
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -10,6 +11,10 @@ x-airflow-common: &airflow-common
     - ./airflow/dags:/opt/airflow/dags
     - ./airflow/logs:/opt/airflow/logs
     - ./ingestion:/opt/airflow/ingestion
+    - ./airflow/scripts:/opt/airflow/scripts
+    - ./dbt:/opt/airflow/dbt
+    - ./data:/opt/airflow/data
+    - /var/run/docker.sock:/var/run/docker.sock
   depends_on:
     postgres:
       condition: service_healthy
