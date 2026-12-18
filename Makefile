@@ -1,4 +1,4 @@
-.PHONY: up down logs ps setup bronze-2023 silver test
+.PHONY: up down logs ps setup bronze-2023 silver test dbt-build
 up:
 	docker compose up -d
 down:
@@ -23,3 +23,6 @@ silver:
 
 test:
 	docker compose exec -T spark-master bash /opt/tests/run_tests.sh
+
+dbt-build:
+	set -a; . ./.env; set +a; cd dbt && ../.venv/bin/dbt build --profiles-dir .

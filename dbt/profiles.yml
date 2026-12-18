@@ -1,0 +1,18 @@
+taxi_lakehouse:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', '../data/warehouse.duckdb') }}"
+      threads: 4
+      extensions: [httpfs, delta]
+      settings:
+        memory_limit: 6GB
+        temp_directory: ../data/duckdb_tmp
+      secrets:
+        - type: s3
+          key_id: "{{ env_var('MINIO_ROOT_USER', 'minioadmin') }}"
+          secret: "{{ env_var('MINIO_ROOT_PASSWORD', 'minioadmin123') }}"
+          endpoint: "{{ env_var('S3_ENDPOINT_DUCKDB', 'localhost:9000') }}"
+          use_ssl: false
+          url_style: path

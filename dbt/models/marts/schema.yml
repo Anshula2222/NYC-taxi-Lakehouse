@@ -1,0 +1,32 @@
+version: 2
+models:
+  - name: fact_trips
+    description: "Grain: one row per cleaned taxi trip. Incremental by pickup_date."
+    columns:
+      - name: trip_id
+        tests: [not_null, unique]
+      - name: pickup_date
+        tests:
+          - not_null
+          - relationships: { to: ref('dim_date'), field: date_id }
+      - name: pickup_zone_id
+        tests:
+          - relationships: { to: ref('dim_zone'), field: zone_id }
+      - name: dropoff_zone_id
+        tests:
+          - relationships: { to: ref('dim_zone'), field: zone_id }
+      - name: payment_type_id
+        tests:
+          - accepted_values: { values: [0, 1, 2, 3, 4, 5, 6] }
+  - name: dim_zone
+    columns:
+      - name: zone_id
+        tests: [not_null, unique]
+  - name: dim_date
+    columns:
+      - name: date_id
+        tests: [not_null, unique]
+  - name: dim_payment_type
+    columns:
+      - name: payment_type_id
+        tests: [not_null, unique]

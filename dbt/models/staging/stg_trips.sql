@@ -1,0 +1,26 @@
+-- Light renames over silver. One row per cleaned trip.
+select
+    vendor_id,
+    pickup_ts,
+    dropoff_ts,
+    pickup_date,
+    pickup_hour,
+    passenger_count,
+    trip_distance,
+    rate_code_id,
+    store_and_fwd_flag,
+    pu_location_id as pickup_zone_id,
+    do_location_id as dropoff_zone_id,
+    payment_type as payment_type_id,
+    fare_amount,
+    extra,
+    mta_tax,
+    tip_amount,
+    tolls_amount,
+    improvement_surcharge,
+    congestion_surcharge,
+    airport_fee,
+    total_amount,
+    trip_duration_min,
+    speed_mph
+from delta_scan('s3://silver/yellow/trips')
